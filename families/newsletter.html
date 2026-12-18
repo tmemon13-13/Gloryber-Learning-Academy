@@ -3,94 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Family Newsletter · GloryBer's Spanish Academy</title>
+  <title>Family Newsletter · GloryBer's Learning Academy</title>
   <link rel="icon" href="../favicon.ico" type="image/x-icon" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" />
   <!-- Tell search engines not to index this page -->
   <meta name="robots" content="noindex, nofollow" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: linear-gradient(135deg, #FFF9E6 0%, #E8F8FF 50%, #FFF0F1 100%);
-      min-height: 100vh;
+    :root {
+      --ink: #1D2B36;
+      --ivory: #FBF8F3;
+      --sand: #F3EDE4;
+      --stone: #E4DCCF;
+      --muted: #56616B;
+      --gold: #C9A465;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      /* Month color, set by the script below. Every option passes contrast with white text. */
+      --theme: #1F5C58;
+      --theme-light: color-mix(in srgb, var(--theme) 12%, white);
     }
 
-    /* MONTH COLORS */
-    :root {
-      --theme: #2D8A4E; /* default: green */
-      --theme-light: #E8F7EE;
+    body {
+      font-family: var(--font-body);
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
+
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid #A94F2D; outline-offset: 3px; border-radius: 6px; }
+
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -100px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 10px;
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
 
     /* HEADER */
     .header {
-      background: linear-gradient(135deg, var(--theme), color-mix(in srgb, var(--theme) 70%, black));
-      padding: 32px 24px 24px;
+      background: var(--theme);
+      padding: 44px 24px 40px;
       text-align: center;
+      color: #fff;
     }
-
-    .header-logo {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.8rem;
-      color: white;
-      margin-bottom: 4px;
+    .header-logo { font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -0.01em; }
+    .header-logo span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #fff; opacity: 0.92; margin-top: 6px;
     }
-
-    .header-logo span { color: #FFD166; }
-
-    .header-sub {
-      color: rgba(255,255,255,0.85);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
+    .header-sub { color: #fff; opacity: 0.92; font-size: 0.95rem; margin-top: 14px; }
     .header-badge {
       display: inline-block;
-      background: rgba(255,255,255,0.15);
-      border: 2px solid rgba(255,255,255,0.3);
-      color: white;
-      border-radius: 50px;
-      padding: 6px 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-top: 12px;
-      letter-spacing: 0.5px;
-    }
-
-    /* WELCOME BANNER */
-    .welcome {
-      max-width: 800px;
-      margin: 40px auto 0;
-      padding: 0 24px;
-      text-align: center;
-    }
-
-    .welcome h1 {
-      font-family: 'Fredoka One', cursive;
-      font-size: 2.2rem;
-      color: #1A1A2E;
-      margin-bottom: 12px;
-    }
-
-    .welcome h1 span { color: var(--theme); }
-
-    .welcome p {
-      color: #555;
-      font-size: 1rem;
+      border: 1.5px solid rgba(255,255,255,0.8);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.82rem;
       font-weight: 600;
-      line-height: 1.6;
-      max-width: 560px;
-      margin: 0 auto 32px;
+      margin-top: 16px;
+      letter-spacing: 0.04em;
     }
 
-    /* NEWSLETTER EMBED */
-    .newsletter-wrap {
-      max-width: 700px;
-      margin: 0 auto 60px;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
+    /* WELCOME */
+    .welcome { max-width: 760px; margin: 56px auto 0; padding: 0 24px; text-align: center; }
+    .welcome h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .welcome h1 span { color: var(--theme); font-style: italic; font-weight: 400; }
+    .welcome p { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto 36px; }
+
+    /* NEWSLETTER */
+    .newsletter-wrap { max-width: 720px; margin: 0 auto 56px; padding: 0 24px; position: relative; z-index: 1; }
+
+    .tab-row { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; border: 0; }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 48px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: var(--font-body);
+      font-size: 1rem; font-weight: 600;
+      border: 1.5px solid var(--stone);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--theme); }
+
+    .tab-panel { display: none; }
+    #tab-april:checked ~ .newsletter-wrap #panel-april,
+    #tab-march:checked ~ .newsletter-wrap #panel-march { display: block; }
+
+    #tab-april:checked ~ .newsletter-wrap .tab-april-btn,
+    #tab-march:checked ~ .newsletter-wrap .tab-march-btn { background: var(--theme); color: #fff; border-color: var(--theme); }
+
+    /* Keyboard focus on the hidden radio shows on its visible label */
+    #tab-april:focus-visible ~ .newsletter-wrap .tab-april-btn,
+    #tab-march:focus-visible ~ .newsletter-wrap .tab-march-btn { outline: 3px solid #A94F2D; outline-offset: 3px; }
+
+    .panel-title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+      color: var(--ink);
     }
 
     .embed-container {
@@ -98,283 +134,187 @@
       width: 100%;
       height: 0;
       padding-top: 100%;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.12);
-      border-radius: 16px;
+      box-shadow: 0 2px 4px rgba(29,43,54,0.05), 0 12px 32px rgba(29,43,54,0.08);
+      border: 1px solid var(--stone);
+      border-radius: 18px;
       overflow: hidden;
-      background: white;
+      background: #fff;
       isolation: isolate;
     }
-
     @media (max-width: 600px) {
-      .embed-container {
-        padding-top: 0;
-        height: 600px;
-      }
-      .newsletter-wrap {
-        padding: 0 8px;
-      }
+      .embed-container { padding-top: 0; height: 600px; }
+      .newsletter-wrap { padding: 0 8px; }
     }
-
     .embed-container iframe {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      border: none;
-      padding: 0;
-      margin: 0;
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: none; padding: 0; margin: 0;
     }
 
-    /* TAB SYSTEM */
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: white;
-      border-radius: 50px;
-      padding: 12px 24px;
-      font-family: 'Fredoka One', cursive;
-      font-size: 1rem;
-      border: 2px solid var(--theme-light);
-      color: var(--theme);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    .card {
+      margin-top: 32px;
+      position: relative;
+      z-index: 10;
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px;
+      border: 1px solid var(--stone);
+      text-align: center;
     }
-
-    .tab-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    #tab-april:checked ~ .newsletter-wrap .tab-panel#panel-april,
-    #tab-march:checked ~ .newsletter-wrap .tab-panel#panel-march {
-      display: block;
-    }
-
-    #tab-april:checked ~ .newsletter-wrap label.tab-april-btn,
-    #tab-march:checked ~ .newsletter-wrap label.tab-march-btn {
-      background: var(--theme);
-      color: white;
-      border-color: var(--theme);
-    }
-
-    /* ARCHIVE SECTION */
-    .archive {
-      max-width: 700px;
-      margin: 0 auto 60px;
-      padding: 0 24px;
-    }
-
-    .archive h2 {
-      font-family: 'Fredoka One', cursive;
+    .card h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
       font-size: 1.5rem;
-      color: #1A1A2E;
-      margin-bottom: 16px;
-      text-align: center;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
     }
+    .card p { color: var(--muted); font-size: 1rem; margin-bottom: 10px; }
+    .card p:last-of-type { margin-bottom: 20px; }
 
-    .archive-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
-
-    .archive-card {
-      display: block;
-      text-decoration: none;
-      background: white;
-      border-radius: 14px;
-      padding: 16px 24px;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-      font-weight: 700;
-      color: var(--theme);
-      font-size: 0.95rem;
-      border: 2px solid var(--theme-light);
-      min-width: 140px;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .archive-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .archive-card.active {
+    .pill-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px;
       background: var(--theme);
-      color: white;
-      border-color: var(--theme);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-weight: 600;
+      font-size: 0.98rem;
     }
+    .pill-link:hover { filter: brightness(0.92); }
+    .pill-link.alt { background: var(--ink); }
 
-    .archive-card span {
-      display: block;
-      font-size: 1.4rem;
-      margin-bottom: 4px;
-    }
+    .designed { text-align: center; margin-top: 14px; font-size: 0.86rem; color: var(--muted); }
+
+    .connect { max-width: 720px; margin: 0 auto 56px; padding: 0 24px; }
+    .connect .card { margin-top: 0; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
     /* FOOTER */
     .footer {
-      background: #1A1A2E;
-      color: rgba(255,255,255,0.7);
+      background: var(--ink);
+      color: rgba(255,255,255,0.86);
       text-align: center;
-      padding: 32px 24px;
-      font-size: 0.85rem;
+      padding: 44px 24px;
+      font-size: 0.92rem;
     }
+    .footer a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+    .footer-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: #fff; margin-bottom: 10px; }
+    .footer-logo span { color: var(--gold); font-style: italic; font-weight: 400; }
+    .footer address { font-style: normal; }
+    .footer p { margin-top: 8px; }
 
-    .footer a {
-      color: var(--theme);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .footer-logo {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.2rem;
-      color: white;
-      margin-bottom: 8px;
-    }
-
-    .footer-logo span { color: #FFD166; }
-
-    .paw {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      display: block;
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
     }
   </style>
   <script>
-    // Auto-set theme color based on current month
+    // Picks this month's accent color. All colors pass WCAG AA contrast with white text.
     const monthThemes = {
-      0:  { color: '#5DADE2', light: '#EAF4FB', label: '⛄ January'   },
-      1:  { color: '#E91E8C', light: '#FCE4F3', label: '💝 February'  },
-      2:  { color: '#2D8A4E', light: '#E8F7EE', label: '🍀 March'     },
-      3:  { color: '#9B59B6', light: '#F5EEF8', label: '🌸 April'     },
-      4:  { color: '#F0A500', light: '#FEF9E7', label: '☀️ May'       },
-      5:  { color: '#118AB2', light: '#EAF4FB', label: '🌊 June'      },
-      6:  { color: '#E63946', light: '#FDEDEE', label: '🎆 July'      },
-      7:  { color: '#FF6B35', light: '#FFF0EB', label: '🍎 August'    },
-      8:  { color: '#D4541A', light: '#FBF0EB', label: '🍂 September' },
-      9:  { color: '#E67E22', light: '#FEF5E7', label: '🎃 October'   },
-      10: { color: '#8B5E3C', light: '#F5EFE8', label: '🦃 November'  },
-      11: { color: '#C0392B', light: '#FDEDEC', label: '❄️ December'  },
+      0:  { color: '#2E5E86', label: 'January'   },
+      1:  { color: '#A1356A', label: 'February'  },
+      2:  { color: '#2F6B45', label: 'March'     },
+      3:  { color: '#6B4B8A', label: 'April'     },
+      4:  { color: '#7F5A1C', label: 'May'       },
+      5:  { color: '#1F5C58', label: 'June'      },
+      6:  { color: '#A94F2D', label: 'July'      },
+      7:  { color: '#9A4B26', label: 'August'    },
+      8:  { color: '#8E4A1F', label: 'September' },
+      9:  { color: '#9C4F1B', label: 'October'   },
+      10: { color: '#6E4A30', label: 'November'  },
+      11: { color: '#9B2F2A', label: 'December'  },
     };
     const theme = monthThemes[new Date().getMonth()];
     document.documentElement.style.setProperty('--theme', theme.color);
-    document.documentElement.style.setProperty('--theme-light', theme.light);
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the newsletter</a>
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-logo">GloryBer's <span>Spanish</span> Academy</div>
-    <div class="header-sub">Alexandria, VA · gloryberspanishacademy.com</div>
-    <div class="header-badge">🔒 For GloryBer's Families Only</div>
-  </div>
+  <header class="header">
+    <p class="header-logo">GloryBer's<span>Learning Academy</span></p>
+    <p class="header-sub">7408 Fairchild Dr, Alexandria, VA 22306</p>
+    <p class="header-badge">For GloryBer's Families Only</p>
+  </header>
 
-  <!-- WELCOME -->
-  <div class="welcome">
-    <h1>Welcome, <span>GloryBer's Families!</span> 🐾</h1>
-    <p>This is your private family newsletter page. Here you'll find monthly updates, highlights, and news from Ms. Gloria and Ms. Gloria Elizabeth!</p>
-  </div>
-
-  <!-- NEWSLETTER TABS -->
-  <input type="radio" name="newsletter-tab" id="tab-april" checked style="display:none;">
-  <input type="radio" name="newsletter-tab" id="tab-march" style="display:none;">
-
-  <div class="newsletter-wrap">
-
-    <!-- TAB BUTTONS -->
-    <div style="display:flex; gap:12px; justify-content:center; margin-bottom:20px; flex-wrap:wrap;">
-      <label for="tab-april" class="tab-btn tab-april-btn">
-        <span>🌸</span> April 2026
-      </label>
-      <label for="tab-march" class="tab-btn tab-march-btn">
-        <span>🍀</span> March 2026
-      </label>
+  <main id="main" tabindex="-1">
+    <div class="welcome">
+      <h1>Welcome, <span>GloryBer's Families!</span></h1>
+      <p>This is your private family newsletter page. Here you'll find monthly updates, highlights, and news from Ms. Gloria and Ms. Gloria Elizabeth!</p>
     </div>
 
-    <!-- APRIL EMBED -->
-    <div class="tab-panel" id="panel-april">
-      <div style="text-align:center; margin-bottom: 16px;">
-        <span style="background:var(--theme); color:white; border-radius:50px; padding:6px 20px; font-weight:800; font-size:0.9rem;">📬 April 2026 Newsletter</span>
-      </div>
-      <div class="embed-container">
-        <iframe loading="lazy"
-          src="https://www.canva.com/design/DAHE3msN9JI/RRsqPNi62l62VFkUiXzhlQ/view?embed"
-          allowfullscreen="allowfullscreen" allow="fullscreen">
-        </iframe>
+    <!-- NEWSLETTER TABS: radio buttons stay keyboard usable (arrow keys switch months) -->
+    <input type="radio" name="newsletter-tab" id="tab-april" class="sr-only" aria-label="Show the April 2026 newsletter" checked>
+    <input type="radio" name="newsletter-tab" id="tab-march" class="sr-only" aria-label="Show the March 2026 newsletter">
+
+    <div class="newsletter-wrap">
+
+      <div class="tab-row" aria-hidden="true">
+        <label for="tab-april" class="tab-btn tab-april-btn">April 2026</label>
+        <label for="tab-march" class="tab-btn tab-march-btn">March 2026</label>
       </div>
 
-      <!-- PRACTICE SPANISH AT HOME (April only) -->
-      <div style="margin-top:32px; position:relative; z-index:10;">
-        <div style="background:white; border-radius:20px; padding:28px; box-shadow:0 4px 20px rgba(0,0,0,0.08); border: 2px solid var(--theme-light); text-align:center;">
-          <div style="font-size:2rem; margin-bottom:8px;">🎶</div>
-          <h2 style="font-family:'Fredoka One',cursive; font-size:1.4rem; color:#1A1A2E; margin-bottom:8px;">Practice Spanish at Home!</h2>
-          <p style="color:#555; font-size:0.95rem; font-weight:600; line-height:1.6; margin-bottom:6px;">Want a fun way to keep the Spanish learning going at home? We love this video for little ones! Join Mi perro Chocolo for a silly, energetic dance out in the field. Your little ones will be singing, moving, and laughing along in Spanish before you know it. Press play and dance together!</p>
-          <p style="color:#555; font-size:0.95rem; font-weight:600; line-height:1.6; margin-bottom:16px;">¿Buscas una manera divertida de seguir practicando el español en casa? ¡Este video es perfecto para los pequeños! Acompaña a Mi perro Chocolo en un baile lleno de alegría y movimiento. ¡Dale play y bailen juntos!</p>
-          <a href="https://www.youtube.com/watch?v=5UfYHJ4ReMA" target="_blank" rel="noopener"
-            style="display:inline-block; background:var(--theme); color:white; text-decoration:none; border-radius:50px; padding:12px 28px; font-weight:800; font-size:0.95rem;">
-            🐶 Mi perro Chocolo — ¡A bailar! 🌿
+      <!-- APRIL -->
+      <section class="tab-panel" id="panel-april" aria-labelledby="april-title">
+        <h2 class="panel-title" id="april-title">April 2026 Newsletter</h2>
+        <div class="embed-container">
+          <iframe loading="lazy" title="April 2026 family newsletter"
+            src="https://www.canva.com/design/DAHE3msN9JI/RRsqPNi62l62VFkUiXzhlQ/view?embed"
+            allowfullscreen="allowfullscreen" allow="fullscreen">
+          </iframe>
+        </div>
+
+        <!-- PRACTICE SPANISH AT HOME (April only) -->
+        <div class="card">
+          <h2>Practice Spanish at Home!</h2>
+          <p>Want a fun way to keep the Spanish learning going at home? We love this video for little ones! Join Mi perro Chocolo for a silly, energetic dance out in the field. Your little ones will be singing, moving, and laughing along in Spanish before you know it. Press play and dance together!</p>
+          <p lang="es">¿Buscas una manera divertida de seguir practicando el español en casa? ¡Este video es perfecto para los pequeños! Acompaña a Mi perro Chocolo en un baile lleno de alegría y movimiento. ¡Dale play y bailen juntos!</p>
+          <a class="pill-link" href="https://www.youtube.com/watch?v=5UfYHJ4ReMA" target="_blank" rel="noopener">
+            <span lang="es">Mi perro Chocolo: ¡A bailar!</span><span class="sr-only"> (YouTube video, opens in a new tab)</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- MARCH -->
+      <section class="tab-panel" id="panel-march" aria-labelledby="march-title">
+        <h2 class="panel-title" id="march-title">March 2026 Newsletter</h2>
+        <div class="embed-container">
+          <iframe loading="lazy" title="March 2026 family newsletter"
+            src="https://www.canva.com/design/DAHDFnvPjgI/plNcUuyJtu6gtSE4bIrY6w/view?embed"
+            allowfullscreen="allowfullscreen" allow="fullscreen">
+          </iframe>
+        </div>
+      </section>
+
+      <p class="designed">Designed with love by GloryBer's Learning Academy</p>
+    </div>
+
+    <!-- CONNECT WITH US -->
+    <div class="connect">
+      <div class="card">
+        <h2>Connect With Us! <span lang="es">/ ¡Conéctate con Nosotras!</span></h2>
+        <p>We love staying connected with our GloryBer families! Follow us for daily updates, fun moments, and a peek into our little ones' adventures.</p>
+        <p lang="es">Nos encanta mantenernos cerca de nuestras familias de GloryBer. Síguenos para ver actualizaciones diarias, momentos especiales y las aventuras de nuestros pequeños.</p>
+        <div class="social-row">
+          <a class="pill-link" href="https://www.instagram.com/glorybersspanishacademy" target="_blank" rel="noopener">
+            Instagram: @glorybersspanishacademy<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a class="pill-link alt" href="https://www.facebook.com/search/top?q=Gloryber%27s%20Spanish%20Academy%20of%20Alexandria" target="_blank" rel="noopener">
+            Facebook: Gloryber's Spanish Academy of Alexandria<span class="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </div>
     </div>
+  </main>
 
-    <!-- MARCH EMBED -->
-    <div class="tab-panel" id="panel-march">
-      <div style="text-align:center; margin-bottom: 16px;">
-        <span style="background:#2D8A4E; color:white; border-radius:50px; padding:6px 20px; font-weight:800; font-size:0.9rem;">📬 March 2026 Newsletter</span>
-      </div>
-      <div class="embed-container">
-        <iframe loading="lazy"
-          src="https://www.canva.com/design/DAHDFnvPjgI/plNcUuyJtu6gtSE4bIrY6w/view?embed"
-          allowfullscreen="allowfullscreen" allow="fullscreen">
-        </iframe>
-      </div>
-    </div>
-
-    <p style="text-align:center; margin-top:12px; font-size:0.8rem; color:#999;">
-      Designed with ❤️ by GloryBer's Spanish Academy
-    </p>
-  </div>
-
-  <!-- CONNECT WITH US -->
-  <div style="max-width:700px; margin: 0 auto 40px; padding: 0 24px; position:relative; z-index:10;">
-    <div style="background:white; border-radius:20px; padding:28px 28px; box-shadow:0 4px 20px rgba(0,0,0,0.08); border: 2px solid var(--theme-light); text-align:center;">
-      <div style="font-size:2rem; margin-bottom:8px;">📱</div>
-      <h2 style="font-family:'Fredoka One',cursive; font-size:1.4rem; color:#1A1A2E; margin-bottom:8px;">Connect With Us! / ¡Conéctate con Nosotras!</h2>
-      <p style="color:#555; font-size:0.95rem; font-weight:600; line-height:1.6; margin-bottom:16px;">We love staying connected with our GloryBer families! Follow us for daily updates, fun moments, and a peek into our little ones' adventures.<br><br>Nos encanta mantenernos cerca de nuestras familias de GloryBer. Síguenos para ver actualizaciones diarias, momentos especiales y las aventuras de nuestros pequeños.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
-        <a href="https://www.instagram.com/glorybersspanishacademy" target="_blank" rel="noopener"
-          style="display:inline-block; background:#E1306C; color:white; text-decoration:none; border-radius:50px; padding:12px 24px; font-weight:800; font-size:0.9rem;">
-          📸 @glorybersspanishacademy
-        </a>
-        <a href="https://www.facebook.com/search/top?q=Gloryber%27s%20Spanish%20Academy%20of%20Alexandria" target="_blank" rel="noopener"
-          style="display:inline-block; background:#1877F2; color:white; text-decoration:none; border-radius:50px; padding:12px 24px; font-weight:800; font-size:0.9rem;">
-          👍 Gloryber's Spanish Academy of Alexandria
-        </a>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="paw">🐾</div>
-    <div class="footer-logo">GloryBer's <span>Spanish</span> Academy</div>
-    <p>Alexandria, VA · (571) 347-7360</p>
-    <p style="margin-top:8px;">
-      <a href="../index.html">← Back to main site</a>
-    </p>
-    <p style="margin-top:12px;">This page is private — please don't share the link publicly. Thank you! 💚</p>
-  </div>
+  <footer class="footer">
+    <p class="footer-logo">GloryBer's <span>Learning Academy</span></p>
+    <address>7408 Fairchild Dr, Alexandria, VA 22306 · <a href="tel:5713477360">(571) 347-7360</a></address>
+    <p><a href="../index.html">Back to the main site</a></p>
+    <p>This page is private, so please don't share the link publicly. Thank you!</p>
+  </footer>
 
 </body>
 </html>
