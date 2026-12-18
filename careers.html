@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Careers | GloryBer's Spanish Academy</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Careers | GloryBer's Learning Academy</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
@@ -18,7 +17,7 @@
 
     .careers-intro p {
       font-size: 1.05rem;
-      color: #555;
+      color: #4A5560;
       line-height: 1.75;
       font-weight: 600;
       margin-bottom: 16px;
@@ -56,7 +55,7 @@
     .why-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
 
     .why-card h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.2rem;
       color: var(--dark);
       margin-bottom: 8px;
@@ -64,7 +63,7 @@
 
     .why-card p {
       font-size: 0.88rem;
-      color: #666;
+      color: #56616B;
       line-height: 1.6;
       font-weight: 600;
     }
@@ -98,7 +97,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #E8F8FF;
+      background: #EEF2EF;
       color: var(--blue);
       font-weight: 800;
       font-size: 0.78rem;
@@ -110,7 +109,7 @@
     }
 
     .position-card h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.5rem;
       color: var(--dark);
       margin-bottom: 8px;
@@ -118,7 +117,7 @@
 
     .position-card p {
       font-size: 0.92rem;
-      color: #555;
+      color: #4A5560;
       line-height: 1.65;
       font-weight: 600;
       max-width: 680px;
@@ -132,8 +131,8 @@
     }
 
     .position-tag {
-      background: #F5F5F5;
-      color: #555;
+      background: #F3EDE4;
+      color: #4A5560;
       font-size: 0.8rem;
       font-weight: 700;
       border-radius: 50px;
@@ -142,7 +141,7 @@
 
     /* FORM SECTION */
     .apply-section {
-      background: linear-gradient(135deg, #FFF9E6, #E8F8FF);
+      background: linear-gradient(135deg, #F6F0E6, #EEF2EF);
       border-radius: 32px;
       padding: 56px 48px;
       text-align: center;
@@ -150,23 +149,23 @@
     }
 
     .apply-section h2 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 2.2rem;
       color: var(--dark);
       margin-bottom: 12px;
     }
 
     .apply-section .esp {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.1rem;
-      color: #888;
+      color: #56616B;
       font-style: italic;
       margin-bottom: 20px;
     }
 
     .apply-section p {
       font-size: 0.98rem;
-      color: #555;
+      color: #4A5560;
       line-height: 1.75;
       font-weight: 600;
       max-width: 600px;
@@ -179,24 +178,24 @@
       display: inline-block;
       background: var(--red);
       color: white;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.25rem;
       padding: 18px 44px;
       border-radius: 50px;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 8px 24px rgba(230,57,70,0.35);
+      box-shadow: 0 8px 24px rgba(169,79,45,0.35);
     }
 
     .apply-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(230,57,70,0.45);
+      box-shadow: 0 16px 36px rgba(169,79,45,0.45);
     }
 
     .apply-note {
       margin-top: 16px;
       font-size: 0.85rem;
-      color: #999;
+      color: #56616B;
       font-weight: 600;
     }
 
@@ -209,13 +208,13 @@
     }
 
     .bilingual-banner h2 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.9rem;
       margin-bottom: 10px;
     }
 
     .bilingual-banner p {
-      color: rgba(255,255,255,0.75);
+      color: rgba(255,255,255,0.82);
       font-weight: 600;
       line-height: 1.7;
       max-width: 560px;
@@ -235,14 +234,16 @@
       .position-card { padding: 24px 20px; }
     }
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<main id="main" tabindex="-1">
 
   <!-- PAGE HEADER -->
   <div class="page-header">
     <div class="page-header-content">
       <div class="section-tag tag-green">Careers · Empleos</div>
-      <h1>Join Our Team! 🌟<br/>¡Únete a Nuestro Equipo!</h1>
+      <h1>Join Our Team! <br/>¡Únete a Nuestro Equipo!</h1>
       <p>Help us raise the next generation of bilingual learners. We're looking for warm, passionate people who love children.</p>
     </div>
   </div>
@@ -251,8 +252,8 @@
   <div class="section-wrap">
     <div class="careers-intro reveal">
       <div class="section-tag tag-blue">Who We Are · Quiénes Somos</div>
-      <h2 class="section-title">More Than a Job — It's a Calling 💛</h2>
-      <p>At GloryBer's Spanish Academy, we believe every child deserves a nurturing, bilingual environment where they can grow, explore, and thrive. Our team is the heart of everything we do — and we're always looking for caring, dedicated individuals to grow with us.</p>
+      <h2 class="section-title">More Than a Job. It's a Calling.</h2>
+      <p>At GloryBer's Learning Academy, we believe every child deserves a nurturing, bilingual environment where they can grow, explore, and thrive. Our team is the heart of everything we do, and we're always looking for caring, dedicated individuals to grow with us.</p>
       <p>We are a licensed, home-based daycare and Spanish immersion academy serving infants through Pre-K in Alexandria, VA. If you are patient, joyful, bilingual (or learning!), and passionate about early childhood education, we'd love to hear from you.</p>
       <p><em>Somos una guardería bilingüe con licencia, dedicada a brindar un ambiente cálido y enriquecedor para los más pequeños. Si eres una persona apasionada por la educación temprana, nos encantaría conocerte.</em></p>
     </div>
@@ -262,7 +263,7 @@
   <div class="section-wrap" style="background: linear-gradient(135deg,#FAFFF9,#F0F9FF); padding-top: 60px; padding-bottom: 60px;">
     <div class="reveal" style="text-align:center; margin-bottom: 8px;">
       <div class="section-tag tag-green">Why GloryBer's · Por Qué Elegirnos</div>
-      <h2 class="section-title">Why You'll Love Working Here ❤️</h2>
+      <h2 class="section-title">Why You'll Love Working Here</h2>
     </div>
     <div class="why-grid">
       <div class="why-card reveal">
@@ -302,14 +303,14 @@
   <div class="section-wrap">
     <div class="reveal" style="text-align:center; margin-bottom: 8px;">
       <div class="section-tag tag-red">Open Positions · Puestos Disponibles</div>
-      <h2 class="section-title">We're Hiring! 🎉</h2>
-      <p class="section-desc" style="margin: 0 auto;">Don't see the perfect fit? Apply anyway — we're always happy to meet passionate people.</p>
+      <h2 class="section-title">We're Hiring!</h2>
+      <p class="section-desc" style="margin: 0 auto;">Don't see the perfect fit? Apply anyway. We're always happy to meet passionate people.</p>
     </div>
     <div class="positions-list">
 
       <div class="position-card reveal">
         <div>
-          <div class="position-badge">🍼 Now Hiring</div>
+          <div class="position-badge">Now Hiring</div>
           <h3>Infant Caregiver</h3>
           <p>Care for our youngest learners (0–12 months) with warmth, patience, and attentiveness. Responsibilities include feeding, diapering, tummy time, sensory play, and communicating daily updates to families. A nurturing spirit and calm presence are a must.</p>
           <div class="position-tags">
@@ -322,7 +323,7 @@
 
       <div class="position-card reveal">
         <div>
-          <div class="position-badge" style="background:#E8F8FF;color:var(--blue);">🧸 Now Hiring</div>
+          <div class="position-badge" style="background:#EEF2EF;color:var(--blue);">Now Hiring</div>
           <h3>Assistant Teacher</h3>
           <p>Support our lead teachers in creating a joyful, structured learning environment for toddlers and Pre-K children. Help facilitate activities, reinforce bilingual vocabulary, assist during mealtimes, and build warm relationships with each child and family.</p>
           <div class="position-tags">
@@ -335,7 +336,7 @@
 
       <div class="position-card reveal">
         <div>
-          <div class="position-badge" style="background:#CAFFEF;color:#009a7a;">🎓 Now Hiring</div>
+          <div class="position-badge" style="background:#E5ECE4;color:#009a7a;">Now Hiring</div>
           <h3>Lead Teacher</h3>
           <p>Plan and lead engaging, age-appropriate bilingual curriculum for toddlers through Pre-K. As a Lead Teacher, you'll design lesson plans, track developmental milestones, communicate with families, and set the tone for a warm, enriching classroom experience.</p>
           <div class="position-tags">
@@ -354,26 +355,27 @@
   <div class="section-wrap">
     <div class="apply-section reveal">
       <div class="section-tag tag-red" style="margin: 0 auto 16px;">Apply Now · Aplica Ahora</div>
-      <h2>Ready to Apply? 🚀</h2>
+      <h2>Ready to Apply?</h2>
       <p class="esp">¿Lista/o para aplicar?</p>
       <p>Click the button below to open our application form. We'll ask you a few quick questions to get to know you better. We review every application with care and will be in touch soon!</p>
       <p><em>Haz clic en el botón para abrir el formulario de aplicación. ¡Revisamos cada solicitud con atención y nos pondremos en contacto pronto!</em></p>
 
       <div class="apply-btn-wrap">
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeyUmMytdKfAODBVAVEcWYJ1TezrojaoC_hySTKvEWzByPwZg/viewform?usp=sharing&ouid=112624872459645372958" target="_blank" class="apply-btn">
-          Apply Now · Aplica Ahora 🌟
-        </a>
-        <p class="apply-note">Opens in a new tab · Se abre en una nueva pestaña</p>
-      </div>
+ <a href="https://docs.google.com/forms/d/e/1FAIpQLSeyUmMytdKfAODBVAVEcWYJ1TezrojaoC_hySTKvEWzByPwZg/viewform?usp=sharing&ouid=112624872459645372958" target="_blank" class="apply-btn">
+ Apply Now · Aplica Ahora 
+ </a>
+ <p class="apply-note">Opens in a new tab · Se abre en una nueva pestaña</p>
+ </div>
     </div>
   </div>
 
   <!-- BILINGUAL BANNER -->
   <div class="bilingual-banner">
-    <h2>¿Tienes preguntas? We're here! 💬</h2>
+    <h2>¿Tienes preguntas? We're here!</h2>
     <p>Feel free to reach out to us directly at <a href="mailto:gloryberacademy@gmail.com" style="color:var(--yellow);font-weight:800;">gloryberacademy@gmail.com</a> or call <a href="tel:5713477360" style="color:var(--yellow);font-weight:800;">(571) 347-7360</a> if you'd like to learn more before applying.</p>
   </div>
 
+</main>
   <script src="shared.js"></script>
   <script>initShared('careers.html');</script>
 </body>

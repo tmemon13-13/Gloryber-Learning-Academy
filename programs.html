@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programs | GloryBer's Spanish Academy</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Programs | GloryBer's Learning Academy</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
@@ -53,16 +52,16 @@
       justify-content: center;
     }
 
-    .program-card-wrap.red    .program-card-front { background: linear-gradient(135deg, #FFE0E3, #FFCDD1); }
-    .program-card-wrap.blue   .program-card-front { background: linear-gradient(135deg, #D6EFFF, #C0E4FF); }
-    .program-card-wrap.green  .program-card-front { background: linear-gradient(135deg, #CAFFEF, #AAFFE7); }
-    .program-card-wrap.yellow .program-card-front { background: linear-gradient(135deg, #FFF5CC, #FFE880); }
-    .program-card-wrap.orange .program-card-front { background: linear-gradient(135deg, #FFE5D9, #FFD0BA); }
-    .program-card-wrap.purple .program-card-front { background: linear-gradient(135deg, #F3E8FF, #E8D5FF); }
+    .program-card-wrap.red    .program-card-front { background: linear-gradient(135deg, #F5E6DE, #F0DACF); }
+    .program-card-wrap.blue   .program-card-front { background: linear-gradient(135deg, #E3EDEA, #D5E5E1); }
+    .program-card-wrap.green  .program-card-front { background: linear-gradient(135deg, #E5ECE4, #D8E3D7); }
+    .program-card-wrap.yellow .program-card-front { background: linear-gradient(135deg, #F4EBD9, #EEDFC2); }
+    .program-card-wrap.orange .program-card-front { background: linear-gradient(135deg, #F5E6DE, #F0DACF); }
+    .program-card-wrap.purple .program-card-front { background: linear-gradient(135deg, #ECE6F0, #E2D9E9); }
 
     .program-card-back {
       transform: rotateY(180deg);
-      background: #111;
+      background: #1D2B36;
     }
 
     .program-card-back img {
@@ -77,7 +76,7 @@
       bottom: 0; left: 0; right: 0;
       background: linear-gradient(to top, rgba(0,0,0,0.72), transparent);
       color: white;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.1rem;
       padding: 20px 18px 14px;
     }
@@ -85,7 +84,7 @@
     .program-emoji { font-size: 2.6rem; margin-bottom: 12px; display: block; }
 
     .program-card-front h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.3rem;
       color: var(--dark);
       margin-bottom: 8px;
@@ -93,14 +92,14 @@
 
     .program-card-front p {
       font-size: 0.88rem;
-      color: #444;
+      color: #3C4650;
       line-height: 1.55;
       font-weight: 600;
     }
 
     .program-esp {
       margin-top: 10px;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 0.9rem;
       opacity: 0.5;
       font-style: italic;
@@ -109,7 +108,7 @@
     .flip-hint {
       text-align: center;
       font-size: 0.9rem;
-      color: #888;
+      color: #56616B;
       font-weight: 700;
       margin-bottom: 4px;
     }
@@ -130,7 +129,7 @@
     }
 
     .meals-text h2 { color: white; }
-    .meals-text p { color: rgba(255,255,255,0.75); line-height: 1.7; font-weight: 600; margin-top: 16px; }
+    .meals-text p { color: rgba(255,255,255,0.82); line-height: 1.7; font-weight: 600; margin-top: 16px; }
 
     .meals-list {
       display: flex;
@@ -162,14 +161,14 @@
     .meals-visual .big-emoji { font-size: 6rem; display: block; margin-bottom: 20px; }
 
     .meals-visual h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.6rem;
       color: var(--yellow);
       margin-bottom: 10px;
     }
 
     .meals-visual p {
-      color: rgba(255,255,255,0.7);
+      color: rgba(255,255,255,0.82);
       font-weight: 600;
       line-height: 1.6;
     }
@@ -195,16 +194,16 @@
 
     .enroll-card .enroll-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
     .enroll-card h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.3rem;
       color: var(--dark);
       margin-bottom: 8px;
     }
-    .enroll-card p { font-size: 0.9rem; color: #666; line-height: 1.6; font-weight: 600; }
+    .enroll-card p { font-size: 0.9rem; color: #56616B; line-height: 1.6; font-weight: 600; }
 
     .enroll-note {
       margin-top: 40px;
-      background: #FFF5CC;
+      background: #F4EBD9;
       border-radius: 16px;
       padding: 24px 28px;
       display: flex;
@@ -228,14 +227,16 @@
       .meals-section { padding: 60px 20px; }
     }
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<main id="main" tabindex="-1">
 
   <div class="page-header">
     <div class="page-header-content">
       <div class="section-tag tag-red">Programs · Programas</div>
-      <h1>What We Offer 🌈</h1>
-      <p>Every program is designed to spark curiosity, build bilingual skills, and keep kids happy — from infants all the way to Pre-K.</p>
+      <h1>What We Offer</h1>
+      <p>Every program is designed to spark curiosity, build bilingual skills, and keep kids happy, from infants all the way to Pre-K.</p>
     </div>
   </div>
 
@@ -243,9 +244,8 @@
   <div class="section-wrap">
     <div class="reveal" style="text-align:center;margin-bottom:8px;">
       <div class="section-tag tag-blue">Our Programs</div>
-      <h2 class="section-title">Something for Every Stage of Childhood ✨</h2>
+      <h2 class="section-title">Something for Every Stage of Childhood</h2>
     </div>
-    <p class="flip-hint">✨ Hover cards to see photos · Pasa el cursor para ver fotos</p>
     <div class="programs-grid">
 
       <div class="program-card-wrap red reveal">
@@ -253,12 +253,12 @@
           <div class="program-card-front">
             <span class="program-emoji">🍼</span>
             <h3>Infant Care</h3>
-            <p>Warm, attentive care for our tiniest learners — separate infant rooms, monitored nap times, and routines tailored to each baby.</p>
+            <p>Warm, attentive care for our tiniest learners, with separate infant rooms, monitored nap times, and routines tailored to each baby.</p>
             <div class="program-esp">Cuidado de Bebés</div>
           </div>
           <div class="program-card-back">
             <img src="images/gallery-11.png" alt="Baby at GloryBer's" />
-            <div class="back-label">🍼 Infant Care</div>
+            <div class="back-label">Infant Care</div>
           </div>
         </div>
       </div>
@@ -273,7 +273,7 @@
           </div>
           <div class="program-card-back">
             <img src="images/gallery-4.png" alt="Kids in art activity" />
-            <div class="back-label">🧸 Toddler Program</div>
+            <div class="back-label">Toddler Program</div>
           </div>
         </div>
       </div>
@@ -283,12 +283,12 @@
           <div class="program-card-front">
             <span class="program-emoji">🎓</span>
             <h3>Pre-K Readiness</h3>
-            <p>Preparing children for kindergarten with literacy, numeracy, and bilingual language development — a head start for school and beyond.</p>
+            <p>Preparing children for kindergarten with literacy, numeracy, and bilingual language development, a head start for school and beyond.</p>
             <div class="program-esp">Preparación Pre-Kinder</div>
           </div>
           <div class="program-card-back">
             <img src="images/gallery-24.png" alt="Children in Pre-K readiness class" />
-            <div class="back-label">🎓 Pre-K Readiness</div>
+            <div class="back-label">Pre-K Readiness</div>
           </div>
         </div>
       </div>
@@ -298,12 +298,12 @@
           <div class="program-card-front">
             <span class="program-emoji">🗣️</span>
             <h3>Spanish Immersion</h3>
-            <p>Our signature bilingual curriculum weaves Spanish naturally into every part of the day — songs, instructions, stories, and play.</p>
+            <p>Our signature bilingual curriculum weaves Spanish naturally into every part of the day: songs, instructions, stories, and play.</p>
             <div class="program-esp">Inmersión en Español</div>
           </div>
           <div class="program-card-back">
             <img src="images/gallery-5.png" alt="Special visit at GloryBer's" />
-            <div class="back-label">🗣️ Spanish Immersion</div>
+            <div class="back-label">Spanish Immersion</div>
           </div>
         </div>
       </div>
@@ -313,12 +313,12 @@
           <div class="program-card-front">
             <span class="program-emoji">🎨</span>
             <h3>Art & Music</h3>
-            <p>Painting, drawing, crafts, and singing — a dedicated space where children express themselves and develop creativity and fine motor skills.</p>
+            <p>Painting, drawing, crafts, and singing in a dedicated space where children express themselves and develop creativity and fine motor skills.</p>
             <div class="program-esp">Arte y Música</div>
           </div>
           <div class="program-card-back">
             <img src="images/gallery-2.png" alt="Art activity at GloryBer's" />
-            <div class="back-label">🎨 Art & Music</div>
+            <div class="back-label">Art & Music</div>
           </div>
         </div>
       </div>
@@ -333,7 +333,7 @@
           </div>
           <div class="program-card-back">
             <img src="images/gallery-9.png" alt="Outdoor time at GloryBer's" />
-            <div class="back-label">🤸 Physical Development</div>
+            <div class="back-label">Physical Development</div>
           </div>
         </div>
       </div>
@@ -342,15 +342,15 @@
   </div>
 
   <!-- FEATURE IMAGE -->
-  <div style="background:linear-gradient(135deg,#FFF9E6,#E8F8FF);padding:60px 40px;text-align:center;">
+  <div style="background:linear-gradient(135deg,#F6F0E6,#EEF2EF);padding:60px 40px;text-align:center;">
     <img src="images/girl-toys.jpg" alt="Child engaged in learning at GloryBer's" style="max-width:480px;width:100%;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.12));" />
   </div>
 
   <!-- FLOATING PHOTOS -->
   <div class="float-section">
     <div class="section-tag tag-blue">Happy Kids, Happy Families</div>
-    <h2>Learning Through Play 🎉</h2>
-    <p>From ball pits to outdoor adventures — every moment is a learning opportunity.</p>
+    <h2>Learning Through Play</h2>
+    <p>From ball pits to outdoor adventures, every moment is a learning opportunity.</p>
     <div class="float-photo-wrap">
       <img src="images/kids-stroller.png" alt="Kids enjoying outdoor time" />
       <img src="images/kids-ballpit.png" alt="Child playing in ball pit" />
@@ -361,12 +361,12 @@
   <div class="meals-section">
     <div class="meals-inner">
       <div class="meals-text reveal">
-        <div class="section-tag" style="background:rgba(255,255,255,0.12);color:white;">🍎 Healthy Meals · Comidas Saludables</div>
+        <div class="section-tag" style="background:rgba(255,255,255,0.12);color:white;">Healthy Meals · Comidas Saludables</div>
         <h2 class="section-title">Nutritious, Home-Cooked Meals Every Day</h2>
         <p>We believe good food fuels great learning. Every meal served at GloryBer's is home-cooked with care, using fresh and wholesome ingredients.</p>
         <div class="meals-list">
           <div class="meal-item"><span>🍳</span> Breakfast served from 9:00 AM</div>
-          <div class="meal-item"><span>🍓</span> Morning snack — fresh fruits & vegetables</div>
+          <div class="meal-item"><span>🍓</span> Morning snack: fresh fruits & vegetables</div>
           <div class="meal-item"><span>🍲</span> Hot home-cooked lunch with fruit & milk</div>
           <div class="meal-item"><span>🥨</span> Nutritional afternoon snack</div>
           <div class="meal-item"><span>🍼</span> Formula & baby food provided for infants</div>
@@ -382,8 +382,8 @@
   <div class="section-wrap">
     <div class="reveal" style="text-align:center;margin-bottom:8px;">
       <div class="section-tag tag-green">Enrollment · Inscripción</div>
-      <h2 class="section-title">Flexible Care That Works for Your Family 📅</h2>
-      <p class="section-desc" style="margin:0 auto;">We believe every child deserves great care, regardless of schedule. That's why we offer multiple options — and never turn a family away.</p>
+      <h2 class="section-title">Flexible Care That Works for Your Family</h2>
+      <p class="section-desc" style="margin:0 auto;">We believe every child deserves great care, regardless of schedule. That's why we offer multiple options and never turn a family away.</p>
     </div>
     <div class="enrollment-grid">
       <div class="enroll-card reveal">
@@ -408,13 +408,10 @@
     </div>
   </div>
 
+</main>
   <script src="shared.js"></script>
   <script>
     initShared('programs.html');
-    // Mobile tap to flip
-    document.querySelectorAll('.program-card-wrap').forEach(card => {
-      card.addEventListener('click', () => card.classList.toggle('flipped'));
-    });
   </script>
 </body>
 </html>

@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery | GloryBer's Spanish Academy</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Gallery | GloryBer's Learning Academy</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
@@ -25,19 +24,19 @@
     }
 
     .filter-btn {
-      background: #F0F0F0;
+      background: #ECE6DC;
       border: none;
       border-radius: 50px;
       padding: 10px 22px;
-      font-family: 'Nunito', sans-serif;
+      font-family: var(--font-body);
       font-weight: 800;
       font-size: 0.88rem;
-      color: #666;
+      color: #56616B;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .filter-btn:hover { background: #E0F4FF; color: var(--blue); }
+    .filter-btn:hover { background: #E3EDEA; color: var(--blue); }
     .filter-btn.active { background: var(--red); color: white; }
 
     /* GRID */
@@ -133,7 +132,7 @@
     .gallery-cta {
       text-align: center;
       padding: 60px 40px;
-      background: linear-gradient(135deg, #FFF9E6, #E8F8FF);
+      background: linear-gradient(135deg, #F6F0E6, #EEF2EF);
     }
 
     @media (max-width: 900px) {
@@ -150,13 +149,15 @@
     }
 
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<main id="main" tabindex="-1">
 
   <div class="page-header">
     <div class="page-header-content">
       <div class="section-tag tag-green">Gallery · Galería</div>
-      <h1>Life at GloryBer's 📸</h1>
+      <h1>Life at GloryBer's</h1>
       <p>A peek into the joy, learning, and laughter happening every day at our academy.</p>
     </div>
   </div>
@@ -165,12 +166,12 @@
 
     <!-- FILTER BAR -->
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterGallery('all', this)">🌟 All Photos</button>
-      <button class="filter-btn" onclick="filterGallery('art', this)">🎨 Art & Learning</button>
-      <button class="filter-btn" onclick="filterGallery('play', this)">🏃 Play & Activities</button>
-      <button class="filter-btn" onclick="filterGallery('celebrations', this)">🎉 Celebrations</button>
-      <button class="filter-btn" onclick="filterGallery('babies', this)">🍼 Little Ones</button>
-      <button class="filter-btn" onclick="filterGallery('space', this)">🏡 Our Space</button>
+      <button type="button" aria-pressed="true" class="filter-btn active" onclick="filterGallery('all', this)">All Photos</button>
+      <button type="button" aria-pressed="false" class="filter-btn" onclick="filterGallery('art', this)">Art & Learning</button>
+      <button type="button" aria-pressed="false" class="filter-btn" onclick="filterGallery('play', this)">Play & Activities</button>
+      <button type="button" aria-pressed="false" class="filter-btn" onclick="filterGallery('celebrations', this)">Celebrations</button>
+      <button type="button" aria-pressed="false" class="filter-btn" onclick="filterGallery('babies', this)">Little Ones</button>
+      <button type="button" aria-pressed="false" class="filter-btn" onclick="filterGallery('space', this)">Our Space</button>
     </div>
 
     <!-- GALLERY GRID -->
@@ -349,21 +350,25 @@
   </div>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
-    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-    <button class="lightbox-prev" onclick="changeLightbox(-1)">‹</button>
-    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
-    <button class="lightbox-next" onclick="changeLightbox(1)">›</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onclick="closeLightboxOnBg(event)" hidden>
+    <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close photo viewer"><span aria-hidden="true">✕</span></button>
+    <button type="button" class="lightbox-prev" onclick="changeLightbox(-1)" aria-label="Previous photo"><span aria-hidden="true">‹</span></button>
+    <figure style="margin:0;text-align:center;">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption" class="sr-only" aria-live="polite"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-next" onclick="changeLightbox(1)" aria-label="Next photo"><span aria-hidden="true">›</span></button>
   </div>
 
   <!-- CTA -->
   <div class="gallery-cta">
     <div class="section-tag tag-red">Come See Us!</div>
-    <h2 class="section-title">Want to Be Part of the Fun? 🎉</h2>
+    <h2 class="section-title">Want to Be Part of the Fun?</h2>
     <p class="section-desc" style="margin:0 auto 32px;">Schedule a visit and see the joy of GloryBer's in person.</p>
     <a href="contact.html" class="btn btn-primary">Schedule a Visit →</a>
   </div>
 
+</main>
   <script src="shared.js"></script>
   <script>
     initShared('gallery.html');
@@ -410,17 +415,42 @@
 
     let currentIndex = 0;
 
+    // Make every photo tile reachable and openable by keyboard
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const img = item.querySelector('img');
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('aria-label', 'View larger photo: ' + (img ? img.alt : ''));
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+      });
+    });
+
+    let lastTrigger = null;
+    const lb = document.getElementById('lightbox');
+
+    function showPhoto(i) {
+      const img = document.getElementById('lightbox-img');
+      img.src = images[i].src;
+      img.alt = images[i].alt;
+      document.getElementById('lightbox-caption').textContent = `Photo ${i + 1} of ${images.length}: ${images[i].alt}`;
+    }
+
     function openLightbox(index) {
       currentIndex = index;
-      document.getElementById('lightbox-img').src = images[index].src;
-      document.getElementById('lightbox-img').alt = images[index].alt;
-      document.getElementById('lightbox').classList.add('open');
+      lastTrigger = document.activeElement;
+      showPhoto(index);
+      lb.hidden = false;
+      lb.classList.add('open');
       document.body.style.overflow = 'hidden';
+      lb.querySelector('.lightbox-close').focus();
     }
 
     function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
+      lb.classList.remove('open');
+      lb.hidden = true;
       document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
     }
 
     function closeLightboxOnBg(e) {
@@ -429,8 +459,7 @@
 
     function changeLightbox(dir) {
       currentIndex = (currentIndex + dir + images.length) % images.length;
-      document.getElementById('lightbox-img').src = images[currentIndex].src;
-      document.getElementById('lightbox-img').alt = images[currentIndex].alt;
+      showPhoto(currentIndex);
     }
 
     // Keyboard navigation
@@ -439,12 +468,19 @@
       if (e.key === 'ArrowRight') changeLightbox(1);
       if (e.key === 'ArrowLeft')  changeLightbox(-1);
       if (e.key === 'Escape')     closeLightbox();
+      if (e.key === 'Tab') {
+        const items = [...lb.querySelectorAll('button')];
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      }
     });
 
     // Filter
     function filterGallery(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
       document.querySelectorAll('.gallery-item').forEach(item => {
         if (cat === 'all' || item.dataset.cat === cat) {

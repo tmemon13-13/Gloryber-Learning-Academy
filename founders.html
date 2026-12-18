@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meet the Founders | GloryBer's Spanish Academy</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Meet the Founders | GloryBer's Learning Academy</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
 
     .founders-section {
-      background: linear-gradient(135deg, #FFF9E6, #E8F8FF);
+      background: linear-gradient(135deg, #F6F0E6, #EEF2EF);
       padding: 80px 40px;
     }
 
@@ -63,11 +62,11 @@
       box-shadow: 0 8px 30px rgba(0,0,0,0.12);
     }
 
-    .founder-card:nth-child(1) .founder-avatar { background: linear-gradient(135deg, #FFE8DC, #FFD0BA); }
-    .founder-card:nth-child(2) .founder-avatar { background: linear-gradient(135deg, #D6EFFF, #C0E4FF); }
+    .founder-card:nth-child(1) .founder-avatar { background: linear-gradient(135deg, #F5E6DE, #F0DACF); }
+    .founder-card:nth-child(2) .founder-avatar { background: linear-gradient(135deg, #E3EDEA, #D5E5E1); }
 
     .founder-card-header h2 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.6rem;
       color: var(--dark);
       margin-bottom: 8px;
@@ -83,13 +82,13 @@
       border-radius: 50px;
     }
 
-    .founder-card:nth-child(1) .founder-role { background: #FFE8DC; color: var(--orange); }
-    .founder-card:nth-child(2) .founder-role { background: #E0F4FF; color: var(--blue); }
+    .founder-card:nth-child(1) .founder-role { background: #F5E6DE; color: var(--orange); }
+    .founder-card:nth-child(2) .founder-role { background: #E3EDEA; color: var(--blue); }
 
     .founder-card-body { padding: 0 32px 32px; }
 
     .founder-card-body p {
-      color: #555;
+      color: #4A5560;
       line-height: 1.75;
       font-weight: 600;
       margin-bottom: 14px;
@@ -107,12 +106,12 @@
     }
 
     .founder-tag {
-      background: #F5F5F5;
+      background: #F3EDE4;
       border-radius: 50px;
       padding: 5px 12px;
       font-size: 0.8rem;
       font-weight: 700;
-      color: #555;
+      color: #4A5560;
     }
 
     .story-section {
@@ -130,7 +129,7 @@
 
     .story-inner .lead {
       font-size: 1.05rem;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255,255,255,0.82);
       line-height: 1.8;
       font-weight: 600;
       margin: 24px 0 48px;
@@ -151,8 +150,8 @@
     }
 
     .story-value .sv-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
-    .story-value h4 { font-family: 'Fredoka One', cursive; font-size: 1rem; color: var(--yellow); margin-bottom: 6px; }
-    .story-value p  { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 600; line-height: 1.5; }
+    .story-value h4 { font-family: var(--font-display); font-size: 1rem; color: var(--yellow); margin-bottom: 6px; }
+    .story-value p  { font-size: 0.8rem; color: rgba(255,255,255,0.82); font-weight: 600; line-height: 1.5; }
 
     @media (max-width: 900px) {
       .founders-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -175,10 +174,10 @@
         align-items: center;
         gap: 6px;
         background: none;
-        border: 2px solid #E5E5E5;
+        border: 2px solid #E4DCCF;
         border-radius: 50px;
         padding: 8px 18px;
-        font-family: 'Nunito', sans-serif;
+        font-family: var(--font-body);
         font-weight: 800;
         font-size: 0.85rem;
         color: var(--blue);
@@ -186,7 +185,7 @@
         margin: 4px 0 16px;
         transition: all 0.2s;
       }
-      .bio-toggle:hover { background: #E0F4FF; border-color: var(--blue); }
+      .bio-toggle:hover { background: #E3EDEA; border-color: var(--blue); }
       .bio-toggle .arrow { transition: transform 0.3s; display: inline-block; }
       .bio-toggle.open .arrow { transform: rotate(180deg); }
 
@@ -197,13 +196,15 @@
     }
 
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<main id="main" tabindex="-1">
 
   <div class="page-header">
     <div class="page-header-content">
       <div class="section-tag tag-orange">Meet the Founders · Conoce a las Fundadoras</div>
-      <h1>The Heart Behind GloryBer's 💛</h1>
+      <h1>The Heart Behind GloryBer's</h1>
       <p>Passionate educators, devoted caretakers, and a mother-daughter team committed to giving every child the best possible start.</p>
     </div>
   </div>
@@ -211,7 +212,7 @@
   <div class="founders-section">
     <div style="max-width:1200px;margin:0 auto;text-align:center;" class="reveal">
       <div class="section-tag tag-red">Our Team · Nuestro Equipo</div>
-      <h2 class="section-title">Dedicated, Experienced & Full of Love ❤️</h2>
+      <h2 class="section-title">Dedicated, Experienced & Full of Love</h2>
     </div>
 
     <div class="founders-grid">
@@ -224,17 +225,17 @@
         </div>
         <div class="founder-card-body">
           <p>My name is Gloria, and I have been an educator since the age of 18. Teaching is not just my profession, it is my vocation and my deepest passion. From a young age, I always dreamed of becoming a teacher, and when the opportunity came, I pursued that dream at the University of El Salvador, where I earned my Bachelor of Science in Education.</p>
-          <button class="bio-toggle" onclick="toggleBio(this)">Read more <span class="arrow">▾</span></button>
-          <div class="bio-full">
+          <button type="button" class="bio-toggle" aria-expanded="false" aria-controls="bio-1" onclick="toggleBio(this)">Read more <span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="bio-full" id="bio-1">
             <p>From the moment I graduated, I stepped into the marvelous world of education and never looked back. Every day in the classroom brought a new experience, and I quickly learned that every child carries their own unique feelings, personality, and way of seeing the world, and that working with them was truly my calling.</p>
             <p>Over the course of my career, I have had the privilege of teaching at multiple levels, from preschool to high school. Now I focus my heart and energy on infants through 6-year-olds, the stage I believe matters most. I have dedicated my life to creating a safe, loving, and stimulating environment where every child can grow with confidence, develop their abilities, and build their self-esteem. I firmly believe that early childhood is the foundation of everything that comes after.</p>
             <p>My approach to education blends discipline with warmth, structure with creativity, and learning with joy. I make it a priority to maintain close communication with parents, because I see education as a team effort between family and teacher. Being part of each child's growth is a privilege I cherish deeply, and my greatest reward is watching them advance, learn, and smile.</p>
           </div>
           <div class="founder-tags">
-            <span class="founder-tag">🎓 B.S. in Education, Univ. of El Salvador</span>
-            <span class="founder-tag">👶 Infants to Age 6</span>
-            <span class="founder-tag">🗣️ Bilingual Educator</span>
-            <span class="founder-tag">⭐ Educator since Age 18</span>
+            <span class="founder-tag">B.S. in Education, Univ. of El Salvador</span>
+            <span class="founder-tag">Infants to Age 6</span>
+            <span class="founder-tag">Bilingual Educator</span>
+            <span class="founder-tag">Educator since Age 18</span>
           </div>
         </div>
       </div>
@@ -246,17 +247,17 @@
           <div class="founder-role">Teacher & Coordinator</div>
         </div>
         <div class="founder-card-body">
-          <p>Gloria Elizabeth is the organizational heart of GloryBer's Spanish Academy. After years of working in childcare centers throughout the Alexandria area, she took everything she learned, the best practices, the warmth, the creativity, and helped build something truly special.</p>
-          <button class="bio-toggle" onclick="toggleBio(this)">Read more <span class="arrow">▾</span></button>
-          <div class="bio-full">
+          <p>Gloria Elizabeth is the organizational heart of GloryBer's Learning Academy. After years of working in childcare centers throughout the Alexandria area, she took everything she learned, the best practices, the warmth, the creativity, and helped build something truly special.</p>
+          <button type="button" class="bio-toggle" aria-expanded="false" aria-controls="bio-2" onclick="toggleBio(this)">Read more <span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="bio-full" id="bio-2">
             <p>As Teacher and Coordinator, she ensures that every family feels welcomed, every schedule runs smoothly, and every child receives the individualized attention they deserve. Her warmth and dedication set the tone for the nurturing, home-like atmosphere that GloryBer's families know and love.</p>
             <p>Together with Gloria, this mother-daughter team combines decades of life experience, cultural richness, and a genuine love for children into everything they do, making GloryBer's a place where families always feel at home.</p>
           </div>
           <div class="founder-tags">
-            <span class="founder-tag">👩‍👧 Mother-Daughter Team</span>
-            <span class="founder-tag">📋 Center Coordinator</span>
-            <span class="founder-tag">🌎 Bilingual</span>
-            <span class="founder-tag">🏡 Alexandria, VA</span>
+            <span class="founder-tag">Mother-Daughter Team</span>
+            <span class="founder-tag">Center Coordinator</span>
+            <span class="founder-tag">Bilingual</span>
+            <span class="founder-tag">Alexandria, VA</span>
           </div>
         </div>
       </div>
@@ -266,9 +267,9 @@
 
   <div class="story-section">
     <div class="story-inner">
-      <div class="section-tag" style="background:rgba(255,255,255,0.12);color:white;">💡 Our Story · Nuestra Historia</div>
+      <div class="section-tag" style="background:rgba(255,255,255,0.12);color:white;">Our Story · Nuestra Historia</div>
       <h2 class="section-title">Built from Experience, Driven by Love</h2>
-      <p class="lead">GloryBer's Spanish Academy was founded with a simple but powerful idea: every child deserves a second home that feels safe, joyful, and full of possibility. Gloria Franco, an educator since the age of 18 and a graduate of the University of El Salvador, built this center on decades of classroom experience. Together with her daughter Gloria Elizabeth, they created the bilingual, nurturing environment they always believed every child deserved.</p>
+      <p class="lead">GloryBer's Learning Academy was founded with a simple but powerful idea: every child deserves a second home that feels safe, joyful, and full of possibility. Gloria Franco, an educator since the age of 18 and a graduate of the University of El Salvador, built this center on decades of classroom experience. Together with her daughter Gloria Elizabeth, they created the bilingual, nurturing environment they always believed every child deserved.</p>
       <div class="story-values">
         <div class="story-value reveal">
           <span class="sv-icon">🌟</span>
@@ -297,8 +298,8 @@
   <!-- FLOATING PHOTOS -->
   <div class="float-section">
     <div class="section-tag tag-yellow">Moments We Treasure</div>
-    <h2>Joy in Every Corner 🥰</h2>
-    <p>This is why we do what we do — happy children, every single day.</p>
+    <h2>Joy in Every Corner</h2>
+    <p>This is why we do what we do: happy children, every single day.</p>
     <div class="float-photo-wrap">
       <img src="images/kids-slide.png" alt="Child on the slide at GloryBer's" />
       <img src="images/teacher-birthday.png" alt="Teacher celebrating with a child at GloryBer's" />
@@ -307,11 +308,12 @@
 
   <div class="section-wrap" style="text-align:center;">
     <div class="section-tag tag-green">Come Visit Us</div>
-    <h2 class="section-title">We'd Love to Meet Your Family 👋</h2>
+    <h2 class="section-title">We'd Love to Meet Your Family</h2>
     <p class="section-desc" style="margin:0 auto 32px;">Schedule a tour and see our space, meet the team, and find out if GloryBer's is the right fit for your child.</p>
     <a href="contact.html" class="btn btn-primary">Schedule a Visit →</a>
   </div>
 
+</main>
   <script src="shared.js"></script>
   <script>
     initShared('founders.html');
@@ -322,11 +324,13 @@
       if (isOpen) {
         bioFull.classList.remove('open');
         btn.classList.remove('open');
-        btn.innerHTML = 'Read more <span class="arrow">▾</span>';
+        btn.innerHTML = 'Read more <span class="arrow" aria-hidden="true">▾</span>';
+        btn.setAttribute('aria-expanded', 'false');
       } else {
         bioFull.classList.add('open');
         btn.classList.add('open');
-        btn.innerHTML = 'Read less <span class="arrow" style="display:inline-block;transform:rotate(180deg);">▾</span>';
+        btn.innerHTML = 'Read less <span class="arrow" aria-hidden="true" style="display:inline-block;transform:rotate(180deg);">▾</span>';
+        btn.setAttribute('aria-expanded', 'true');
       }
     }
   </script>

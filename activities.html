@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Activities | GloryBer's Spanish Academy</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Activities | GloryBer's Learning Academy</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
@@ -19,12 +18,12 @@
     .tab-btn {
       padding: 12px 28px;
       border-radius: 50px;
-      border: 2px solid #E5E5E5;
+      border: 2px solid #E4DCCF;
       background: white;
-      font-family: 'Nunito', sans-serif;
+      font-family: var(--font-body);
       font-weight: 800;
       font-size: 0.95rem;
-      color: #888;
+      color: #56616B;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -53,14 +52,14 @@
       grid-template-columns: 140px 1fr;
       align-items: stretch;
       background: white;
-      border-bottom: 1px solid #F0F0F0;
+      border-bottom: 1px solid #ECE6DC;
     }
     .schedule-item:last-child { border-bottom: none; }
 
     .schedule-time {
       background: var(--dark);
       color: white;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 0.9rem;
       display: flex;
       align-items: center;
@@ -147,7 +146,7 @@
 
     .activity-card-back {
       transform: rotateY(180deg);
-      background: #111;
+      background: #1D2B36;
     }
 
     .activity-card-back img {
@@ -162,21 +161,21 @@
       bottom: 0; left: 0; right: 0;
       background: linear-gradient(to top, rgba(0,0,0,0.72), transparent);
       color: white;
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1rem;
       padding: 20px 16px 12px;
     }
 
     .activity-card-front .icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
     .activity-card-front h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.2rem;
       color: var(--dark);
       margin-bottom: 8px;
     }
     .activity-card-front p {
       font-size: 0.88rem;
-      color: #666;
+      color: #56616B;
       line-height: 1.6;
       font-weight: 600;
     }
@@ -184,14 +183,14 @@
     .activity-flip-hint {
       text-align: center;
       font-size: 0.9rem;
-      color: #888;
+      color: #56616B;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     /* ===== PHOTO SECTION ===== */
     .photo-section {
-      background: linear-gradient(135deg, #FFF9E6, #E8F8FF);
+      background: linear-gradient(135deg, #F6F0E6, #EEF2EF);
       padding: 80px 40px;
     }
 
@@ -224,7 +223,7 @@
     }
 
     .photo-card-body h3 {
-      font-family: 'Fredoka One', cursive;
+      font-family: var(--font-display);
       font-size: 1.3rem;
       color: var(--dark);
       margin-bottom: 8px;
@@ -232,7 +231,7 @@
 
     .photo-card-body p {
       font-size: 0.9rem;
-      color: #666;
+      color: #56616B;
       font-weight: 600;
       line-height: 1.6;
     }
@@ -267,15 +266,17 @@
       .photo-section { padding: 60px 20px; }
     }
   </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<main id="main" tabindex="-1">
 
   <!-- PAGE HEADER -->
   <div class="page-header">
     <div class="page-header-content">
       <div class="section-tag tag-green">Activities · Actividades</div>
-      <h1>A Day Full of Fun & Learning 🎉</h1>
-      <p>Every day at GloryBer's is packed with play, discovery, movement, and language — structured to match your child's age and stage.</p>
+      <h1>A Day Full of Fun & Learning</h1>
+      <p>Every day at GloryBer's is packed with play, discovery, movement, and language, all structured to match your child's age and stage.</p>
     </div>
   </div>
 
@@ -283,9 +284,8 @@
   <div class="section-wrap">
     <div class="reveal" style="text-align:center;margin-bottom:48px;">
       <div class="section-tag tag-blue">What We Do Every Day</div>
-      <h2 class="section-title">Always Something to Discover 🌟</h2>
+      <h2 class="section-title">Always Something to Discover</h2>
     </div>
-    <p class="activity-flip-hint">✨ Hover cards to see photos · Pasa el cursor para ver fotos</p>
     <div class="activities-grid">
       <div class="activity-card reveal">
         <div class="activity-card-inner">
@@ -296,7 +296,7 @@
           </div>
           <div class="activity-card-back">
             <img src="images/gallery-4.png" alt="Art projects at GloryBer's" />
-            <div class="back-label">🎨 Art Projects</div>
+            <div class="back-label">Art Projects</div>
           </div>
         </div>
       </div>
@@ -305,11 +305,11 @@
           <div class="activity-card-front">
             <span class="icon">📚</span>
             <h3>Story Time</h3>
-            <p>Bilingual storytelling using colorful props and puppets — turning every story into an interactive language activity.</p>
+            <p>Bilingual storytelling using colorful props and puppets, turning every story into an interactive language activity.</p>
           </div>
           <div class="activity-card-back">
             <img src="images/library.png" alt="Story time at GloryBer's" />
-            <div class="back-label">📚 Story Time</div>
+            <div class="back-label">Story Time</div>
           </div>
         </div>
       </div>
@@ -322,7 +322,7 @@
           </div>
           <div class="activity-card-back">
             <img src="images/space-9.jpg" alt="Outdoor playground at GloryBer's" />
-            <div class="back-label">🏃 Playground Time</div>
+            <div class="back-label">Playground Time</div>
           </div>
         </div>
       </div>
@@ -335,7 +335,7 @@
           </div>
           <div class="activity-card-back">
             <img src="images/gallery-5.png" alt="Music and fun at GloryBer's" />
-            <div class="back-label">🎵 Music & Singing</div>
+            <div class="back-label">Music & Singing</div>
           </div>
         </div>
       </div>
@@ -348,7 +348,7 @@
           </div>
           <div class="activity-card-back">
             <img src="images/educational toys.png" alt="Learning activities at GloryBer's" />
-            <div class="back-label">🧩 Educational Toys & Games</div>
+            <div class="back-label">Educational Toys & Games</div>
           </div>
         </div>
       </div>
@@ -357,11 +357,11 @@
           <div class="activity-card-front">
             <span class="icon">🌱</span>
             <h3>Tummy Time & Motor Skills</h3>
-            <p>For our youngest learners — stimulating activities with textures, lights, and gym equipment to build gross motor skills.</p>
+            <p>For our youngest learners: stimulating activities with textures, lights, and gym equipment to build gross motor skills.</p>
           </div>
           <div class="activity-card-back">
             <img src="images/gallery-11.png" alt="Tummy time at GloryBer's" />
-            <div class="back-label">🌱 Tummy Time & Motor Skills</div>
+            <div class="back-label">Tummy Time & Motor Skills</div>
           </div>
         </div>
       </div>
@@ -369,21 +369,21 @@
   </div>
 
   <!-- DAILY SCHEDULE -->
-  <div style="background:linear-gradient(135deg,#F0FDF9,#FFF9E6);padding:80px 40px;">
+  <div style="background:linear-gradient(135deg,#EEF3EE,#F6F0E6);padding:80px 40px;">
     <div class="section-wrap" style="padding:0;">
       <div class="reveal" style="margin-bottom:36px;">
         <div class="section-tag tag-orange">Daily Schedule · Horario Diario</div>
-        <h2 class="section-title">A Structured Day, Made for Little Learners 🕐</h2>
-        <p class="section-desc">Tap to view the schedule for each age group.</p>
+        <h2 class="section-title">A Structured Day, Made for Little Learners</h2>
+        <p class="section-desc">Choose an age group to see its daily schedule.</p>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('infants', this)">🍼 Infants</button>
-        <button class="tab-btn" onclick="switchTab('toddlers', this)">🧸 Toddlers & Pre-K</button>
+      <div class="tabs" role="tablist" aria-label="Schedule by age group">
+        <button type="button" role="tab" id="tabbtn-infants" aria-selected="true" aria-controls="tab-infants" class="tab-btn active" onclick="switchTab('infants', this)">Infants</button>
+        <button type="button" role="tab" id="tabbtn-toddlers" aria-selected="false" aria-controls="tab-toddlers" tabindex="-1" class="tab-btn" onclick="switchTab('toddlers', this)">Toddlers & Pre-K</button>
       </div>
 
       <!-- INFANTS SCHEDULE -->
-      <div class="tab-content active reveal" id="tab-infants">
+      <div class="tab-content active" role="tabpanel" aria-labelledby="tabbtn-infants" tabindex="0" id="tab-infants">
         <div class="schedule">
           <div class="schedule-item">
             <div class="schedule-time">7:30–8:30am</div>
@@ -415,7 +415,7 @@
           </div>
           <div class="schedule-item">
             <div class="schedule-time">12:30–1:00pm</div>
-            <div class="schedule-body"><span class="schedule-emoji">🥑</span><div><strong>Snack Time</strong><span>Home-made baby food — fruits or vegetables.</span></div></div>
+            <div class="schedule-body"><span class="schedule-emoji">🥑</span><div><strong>Snack Time</strong><span>Home-made baby food: fruits or vegetables.</span></div></div>
           </div>
           <div class="schedule-item">
             <div class="schedule-time">1:00–2:00pm</div>
@@ -437,7 +437,7 @@
       </div>
 
       <!-- TODDLERS SCHEDULE -->
-      <div class="tab-content reveal" id="tab-toddlers">
+      <div class="tab-content" role="tabpanel" aria-labelledby="tabbtn-toddlers" tabindex="0" id="tab-toddlers">
         <div class="schedule">
           <div class="schedule-item">
             <div class="schedule-time">7:30–8:30am</div>
@@ -488,30 +488,30 @@
   <div class="photo-section">
     <div style="max-width:1200px;margin:0 auto;text-align:center;" class="reveal">
       <div class="section-tag tag-red">Photos · Fotos</div>
-      <h2 class="section-title">Activities in Action 📸</h2>
+      <h2 class="section-title">Activities in Action</h2>
       <p class="section-desc" style="margin:0 auto;">A glimpse into the fun, love, and learning that happens every day at GloryBer's.</p>
     </div>
     <div class="photo-grid">
       <div class="photo-card reveal">
         <img
           src="https://gloryberacademy.com/assets/images/activities-2-816x663.jpg"
-          alt="Children enjoying daily activities at GloryBer's Spanish Academy"
+          alt="Children enjoying daily activities at GloryBer's Learning Academy"
           onerror="this.parentElement.style.display='none'"
         />
         <div class="photo-card-body">
-          <h3>Daily Activities 🎨</h3>
+          <h3>Daily Activities</h3>
           <p>Children explore, create, and play every day in a warm and nurturing environment designed just for them.</p>
         </div>
       </div>
       <div class="photo-card reveal">
         <img
           src="https://gloryberacademy.com/assets/images/valentines-popup-752x611.jpg"
-          alt="Valentine's Day celebration at GloryBer's Spanish Academy 2022"
+          alt="Valentine's Day celebration at GloryBer's Learning Academy 2022"
           onerror="this.parentElement.style.display='none'"
         />
         <div class="photo-card-body">
-          <h3>Valentine's Day 2022 💝</h3>
-          <p>We celebrate every holiday with dancing, games, food, and gift exchanges — teaching children the value of love and togetherness.</p>
+          <h3>Valentine's Day 2022</h3>
+          <p>We celebrate every holiday with dancing, games, food, and gift exchanges, teaching children the value of love and togetherness.</p>
         </div>
       </div>
     </div>
@@ -521,37 +521,49 @@
   <div class="section-wrap">
     <div class="reveal">
       <div class="section-tag tag-purple">Celebrations · Celebraciones</div>
-      <h2 class="section-title">Holidays & Special Events All Year 🎊</h2>
+      <h2 class="section-title">Holidays & Special Events All Year</h2>
       <p class="section-desc">We celebrate every season and milestone with our families. Every parent is informed and involved!</p>
       <div class="celebrations">
-        <div class="celebration-tag">💝 Valentine's Day</div>
-        <div class="celebration-tag">🐣 Easter Week</div>
-        <div class="celebration-tag">🎂 Birthday Parties</div>
-        <div class="celebration-tag">💧 Mud Day</div>
-        <div class="celebration-tag">☀️ Summer Water Activities</div>
-        <div class="celebration-tag">🎃 Halloween</div>
-        <div class="celebration-tag">🦃 Thanksgiving</div>
-        <div class="celebration-tag">🎄 Christmas</div>
-        <div class="celebration-tag">🌟 And Many More!</div>
+        <div class="celebration-tag">Valentine's Day</div>
+        <div class="celebration-tag">Easter Week</div>
+        <div class="celebration-tag">Birthday Parties</div>
+        <div class="celebration-tag">Mud Day</div>
+        <div class="celebration-tag">Summer Water Activities</div>
+        <div class="celebration-tag">Halloween</div>
+        <div class="celebration-tag">Thanksgiving</div>
+        <div class="celebration-tag">Christmas</div>
+        <div class="celebration-tag">And Many More!</div>
       </div>
     </div>
   </div>
 
+</main>
   <script src="shared.js"></script>
   <script>
     initShared('activities.html');
 
-    // Mobile tap to flip
-    document.querySelectorAll('.activity-card').forEach(card => {
-      card.addEventListener('click', () => card.classList.toggle('flipped'));
-    });
 
     function switchTab(tab, btn) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('active');
+        el.setAttribute('aria-selected', 'false');
+        el.setAttribute('tabindex', '-1');
+      });
       document.getElementById('tab-' + tab).classList.add('active');
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      btn.removeAttribute('tabindex');
     }
+
+    // Arrow keys move between tabs
+    document.querySelectorAll('.tab-btn').forEach((b, i, all) => {
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
+        next.focus(); next.click();
+      });
+    });
   </script>
 </body>
 </html>
