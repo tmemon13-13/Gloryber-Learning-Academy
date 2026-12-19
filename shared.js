@@ -51,7 +51,7 @@ function getNavHTML(activePage) {
 
   <div class="mobile-menu" id="mobile-menu" lang="en" role="dialog" aria-modal="true" aria-label="Site menu">
     <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="Close menu">
-      <span aria-hidden="true">✕</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
     <div class="mobile-menu-logo" aria-hidden="true">${SITE.name}<span>${SITE.sub}</span></div>
     <ul class="mobile-nav-links">
@@ -161,6 +161,15 @@ function initShared(activePage) {
     }
   });
 
+  // ----- Dynamic background (decorative, can be paused) -----
+  initAmbient();
+
+  // Stagger items that sit side by side in the same row or grid
+  document.querySelectorAll('.reveal').forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    if (sibs.length > 1) el.style.setProperty('--i', Math.min(sibs.indexOf(el), 6));
+  });
+
   // ----- Scroll reveal -----
   const reveals = document.querySelectorAll('.reveal');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -207,6 +216,45 @@ function initShared(activePage) {
 
   // ----- Testimonial slider (if the page has one) -----
   initReviewSlider();
+}
+
+// Animated geometric background behind the hero, page headers and banners.
+// Decorative only: hidden from screen readers, off for "reduce motion",
+// and a visible button lets anyone pause it (WCAG 2.2.2).
+function initAmbient() {
+  const hosts = document.querySelectorAll('#hero, #inicio, .page-header, .slogan-banner, .cta-banner, .testimonials-section');
+  if (!hosts.length) return;
+  const es = document.documentElement.lang === 'es';
+  hosts.forEach(h => {
+    const dark = h.matches('.slogan-banner, .testimonials-section');
+    h.classList.add('has-ambient');
+    h.insertAdjacentHTML('afterbegin',
+      `<div class="ambient${dark ? ' ambient-dark' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b></div>`);
+  });
+
+  let paused = false;
+  try { paused = localStorage.getItem('gla-motion') === 'paused'; } catch (e) {}
+  const apply = () => document.documentElement.classList.toggle('motion-paused', paused);
+  apply();
+
+  const label = () => paused ? (es ? 'Reanudar movimiento del fondo' : 'Play background motion') : (es ? 'Pausar movimiento del fondo' : 'Pause background motion');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'motion-toggle';
+  const draw = () => {
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.innerHTML = (paused
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>')
+      + `<span>${label()}</span>`;
+  };
+  draw();
+  btn.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('gla-motion', paused ? 'paused' : 'playing'); } catch (e) {}
+    apply(); draw();
+  });
+  hosts[0].appendChild(btn);
 }
 
 // Manual review slider: arrow buttons and keyboard scrolling, no autoplay
